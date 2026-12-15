@@ -20,16 +20,13 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - path: Sources
-    info:
-      path: Config/Info.plist
-    entitlements:
-      path: Config/VaultOffload.entitlements
     settings:
       base:
         PRODUCT_NAME: VaultOffload
         SWIFT_VERSION: "6.0"
         TARGETED_DEVICE_FAMILY: "1" # iPhone
         GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Config/Info.plist
         CODE_SIGN_STYLE: Automatic
       configs:
         Debug:

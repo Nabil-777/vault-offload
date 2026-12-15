@@ -1,15 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
-<dict>
-    <!-- Encrypt all local app files (temp decrypt cache, local index, proxy thumbnails) when iPhone is locked -->
-    <key>com.apple.developer.default-data-protection</key>
-    <string>NSFileProtectionComplete</string>
-
-    <!-- Isolated Keychain Access Group for Vault Master Key & Session Tokens -->
-    <key>keychain-access-groups</key>
-    <array>
-        <string>$(AppIdentifierPrefix)com.vaultoffload.keychain</string>
-    </array>
-</dict>
+<dict/>
 </plist>

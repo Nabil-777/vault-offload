@@ -52,6 +52,16 @@ jobs:
         run: |
           mkdir -p dist/Payload
           cp -R build/Build/Products/Release-iphoneos/VaultOffload.app dist/Payload/
+          python3 - <<'PY'
+          import plistlib, sys
+          with open("dist/Payload/VaultOffload.app/Info.plist", "rb") as f:
+              info = plistlib.load(f)
+          cfg = info.get("VaultOffloadConfig", {})
+          assert cfg.get("GoogleIOSClientID") and not cfg["GoogleIOSClientID"].startswith("$("), f"Bad GoogleIOSClientID: {cfg}"
+          assert info.get("NSPhotoLibraryUsageDescription"), "Missing NSPhotoLibraryUsageDescription"
+          assert info.get("CFBundleURLTypes"), "Missing CFBundleURLTypes"
+          print("VERIFIED Info.plist keys:", sorted(cfg.keys()))
+          PY
           cd dist
           zip -r -y VaultOffload-iPhone.ipa Payload
 

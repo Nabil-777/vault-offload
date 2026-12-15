@@ -2,14 +2,32 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>$(DEVELOPMENT_LANGUAGE)</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleName</key>
+    <string>$(PRODUCT_NAME)</string>
     <key>CFBundleDisplayName</key>
     <string>$(APP_DISPLAY_NAME)</string>
     <key>CFBundleIdentifier</key>
     <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
     <key>CFBundleShortVersionString</key>
     <string>$(MARKETING_VERSION)</string>
     <key>CFBundleVersion</key>
     <string>$(CURRENT_PROJECT_VERSION)</string>
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+    <key>UILaunchScreen</key>
+    <dict/>
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+    </array>
 
     <!-- Injected Runtime Config from .xcconfig (100% Standalone On-Device) -->
     <key>VaultOffloadConfig</key>
@@ -30,9 +48,9 @@
         <string>$(BG_RESTORE_TASK_ID)</string>
     </dict>
 
-    <!-- Apple Privacy Usage Descriptions (Required for App Store & iOS Runtime) -->
+    <!-- Apple Privacy Usage Descriptions (Required for iOS Runtime) -->
     <key>NSPhotoLibraryUsageDescription</key>
-    <string>VaultOffload needs access to your Photo Library to analyze storage usage, securely offload selected photos and videos to your cloud storage, and safely free up iPhone space after verification.</string>
+    <string>VaultOffload needs access to your Photo Library to analyze storage usage, securely offload selected photos and videos to Google Drive, and safely free up iPhone space after verification.</string>
     <key>NSPhotoLibraryAddUsageDescription</key>
     <string>VaultOffload needs permission to restore your offloaded photos and videos back into your iPhone Photo Library.</string>
     <key>NSFaceIDUsageDescription</key>
@@ -63,13 +81,11 @@
         </dict>
     </array>
 
-    <!-- Strict Transport Security (Release enforces HTTPS + TLS 1.2/1.3) -->
+    <!-- Strict Transport Security -->
     <key>NSAppTransportSecurity</key>
     <dict>
         <key>NSAllowsArbitraryLoads</key>
         <false/>
-        <key>NSAllowsLocalNetworking</key>
-        <true/>
     </dict>
 </dict>
 </plist>
