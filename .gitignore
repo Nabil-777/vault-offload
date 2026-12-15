@@ -7,7 +7,7 @@ Secrets.xcconfig
 GoogleService-Info.plist
 client_secret_*.json
 
-# iOS / Xcode / Build Artifacts
+# iOS / Xcode / Build Artifacts & Local Tools
 .DS_Store
 xcuserdata/
 DerivedData/
@@ -17,3 +17,4 @@ build/
 dist/
 *.ipa
 .build/
+tools/
