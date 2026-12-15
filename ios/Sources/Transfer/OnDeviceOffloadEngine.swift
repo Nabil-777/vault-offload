@@ -62,7 +62,7 @@ public final class OnDeviceOffloadEngine: Sendable {
         mediaType: String,
         encryptionMode: EncryptionMode,
         onProgress: (@Sendable (Double) -> Void)? = nil,
-        onSafeToDeleteLocal: () async throws -> Void
+        onSafeToDeleteLocal: @Sendable () async throws -> Void
     ) async throws -> OffloadAssetRecord {
         let assetUUID = UUID()
         let uploadURL: URL

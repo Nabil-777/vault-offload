@@ -135,17 +135,19 @@ public final class VaultOffloadViewModel: ObservableObject {
             let exportedURL = try await photoScanner.exportOriginalAsset(localIdentifier: candidate.id)
             defer { try? FileManager.default.removeItem(at: exportedURL) }
 
+            let candidateID = candidate.id
+            let scanner = photoScanner
             _ = try await engine.offloadFile(
                 localURL: exportedURL,
-                localAssetID: candidate.id,
+                localAssetID: candidateID,
                 originalFilename: candidate.originalFilename,
                 mediaType: candidate.mediaType,
                 encryptionMode: selectedEncryptionMode,
                 onProgress: { [weak self] pct in
                     Task { @MainActor in self?.activeProgress = pct }
                 },
-                onSafeToDeleteLocal: { [photoScanner] in
-                    try await photoScanner.deleteVerifiedLocalAssets(localIdentifiers: [candidate.id])
+                onSafeToDeleteLocal: { @Sendable in
+                    try await scanner.deleteVerifiedLocalAssets(localIdentifiers: [candidateID])
                 }
             )
             heavyCandidates.removeAll { $0.id == candidate.id }
