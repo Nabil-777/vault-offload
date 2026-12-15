@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDisplayName</key>
+    <string>$(APP_DISPLAY_NAME)</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleShortVersionString</key>
+    <string>$(MARKETING_VERSION)</string>
+    <key>CFBundleVersion</key>
+    <string>$(CURRENT_PROJECT_VERSION)</string>
+
+    <!-- Injected Runtime Config from .xcconfig (100% Standalone On-Device) -->
+    <key>VaultOffloadConfig</key>
+    <dict>
+        <key>Environment</key>
+        <string>$(APP_ENV)</string>
+        <key>GoogleIOSClientID</key>
+        <string>$(GOOGLE_IOS_CLIENT_ID)</string>
+        <key>KeychainServiceName</key>
+        <string>$(KEYCHAIN_SERVICE_NAME)</string>
+        <key>DefaultEncryptionMode</key>
+        <string>$(DEFAULT_ENCRYPTION_MODE)</string>
+        <key>UploadChunkSizeBytes</key>
+        <string>$(UPLOAD_CHUNK_SIZE_BYTES)</string>
+        <key>BackgroundOffloadTaskID</key>
+        <string>$(BG_OFFLOAD_TASK_ID)</string>
+        <key>BackgroundRestoreTaskID</key>
+        <string>$(BG_RESTORE_TASK_ID)</string>
+    </dict>
+
+    <!-- Apple Privacy Usage Descriptions (Required for App Store & iOS Runtime) -->
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>VaultOffload needs access to your Photo Library to analyze storage usage, securely offload selected photos and videos to your cloud storage, and safely free up iPhone space after verification.</string>
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>VaultOffload needs permission to restore your offloaded photos and videos back into your iPhone Photo Library.</string>
+    <key>NSFaceIDUsageDescription</key>
+    <string>Use Face ID to protect your End-to-End Encrypted Vault keys and authorize sensitive cloud transfers.</string>
+
+    <!-- Background Execution for Large Video Offloads & Restores -->
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>fetch</string>
+        <string>processing</string>
+    </array>
+    <key>BGTaskSchedulerPermittedIdentifiers</key>
+    <array>
+        <string>$(BG_OFFLOAD_TASK_ID)</string>
+        <string>$(BG_RESTORE_TASK_ID)</string>
+    </array>
+
+    <!-- Google OAuth2 PKCE Callback URL Scheme -->
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLName</key>
+            <string>com.vaultoffload.google-oauth</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>com.googleusercontent.apps.$(GOOGLE_REVERSED_CLIENT_ID)</string>
+            </array>
+        </dict>
+    </array>
+
+    <!-- Strict Transport Security (Release enforces HTTPS + TLS 1.2/1.3) -->
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsArbitraryLoads</key>
+        <false/>
+        <key>NSAllowsLocalNetworking</key>
+        <true/>
+    </dict>
+</dict>
+</plist>

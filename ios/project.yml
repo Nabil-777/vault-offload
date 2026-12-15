@@ -1,0 +1,38 @@
+name: VaultOffload
+options:
+  bundleIdPrefix: com.vaultoffload
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "16.0"
+
+configs:
+  Debug: debug
+  Release: release
+
+configFiles:
+  Debug: Config/Development.xcconfig
+  Release: Config/Release.xcconfig
+
+targets:
+  VaultOffload:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Sources
+    info:
+      path: Config/Info.plist
+    entitlements:
+      path: Config/VaultOffload.entitlements
+    settings:
+      base:
+        PRODUCT_NAME: VaultOffload
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1" # iPhone
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Automatic
+      configs:
+        Debug:
+          PRODUCT_BUNDLE_IDENTIFIER: com.vaultoffload.app.dev
+        Release:
+          PRODUCT_BUNDLE_IDENTIFIER: com.vaultoffload.app

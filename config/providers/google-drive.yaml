@@ -1,0 +1,44 @@
+# Cloud Storage Provider Configuration: Google Drive
+# Part of the pluggable CloudStorageProvider registry (add s3.yaml / onedrive.yaml later).
+
+provider_id: "google_drive"
+display_name: "Google Drive"
+enabled: true
+
+oauth:
+  protocol: "oauth2_pkce"
+  authorization_endpoint: "https://accounts.google.com/o/oauth2/v2/auth"
+  token_endpoint: "https://oauth2.googleapis.com/token"
+  revocation_endpoint: "https://oauth2.googleapis.com/revoke"
+  # Least-privilege scope: ONLY accesses files/folders created by VaultOffload.
+  # Never requests broad read/write access to the user's entire Google Drive!
+  scopes:
+    - "https://www.googleapis.com/auth/drive.file"
+  access_type: "offline"
+  prompt: "consent"
+
+storage_layout:
+  root_folder_name: "VaultOffload"
+  modes:
+    vault_e2ee:
+      subfolder: "EncryptedVault"
+      file_extension: ".vof"
+      preserve_folder_structure: false
+      store_manifest_in_app_data: false
+    direct_readable:
+      subfolder: "DirectMedia"
+      preserve_folder_structure: true
+      date_hierarchy: "YYYY/MM"
+
+upload:
+  api_base_url: "https://www.googleapis.com/upload/drive/v3"
+  metadata_api_base_url: "https://www.googleapis.com/drive/v3"
+  protocol: "resumable"
+  chunk_granularity_bytes: 262144 # Google Drive mandatory 256 KiB alignment
+  default_chunk_bytes: 8388608    # 8 MiB
+  max_file_size_bytes: 5497558138880 # 5 TiB Google Drive limit
+  checksum_field: "sha256Checksum"
+
+rate_limits:
+  requests_per_100s_per_user: 800
+  backoff_on_status_codes: [429, 500, 502, 503, 504]

@@ -1,0 +1,19 @@
+// Base build configuration shared across Development, Staging, and Release.
+// Never put secrets in this file — place local overrides in gitignored Secrets.xcconfig.
+
+#include? "Secrets.xcconfig"
+
+PRODUCT_NAME = VaultOffload
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1
+IPHONEOS_DEPLOYMENT_TARGET = 17.0
+SWIFT_VERSION = 6.0
+
+// Background Task Identifiers (must match Info.plist BGTaskSchedulerPermittedIdentifiers)
+BG_OFFLOAD_TASK_ID = com.vaultoffload.bg.offload
+BG_RESTORE_TASK_ID = com.vaultoffload.bg.restore
+
+// Keychain & Security Defaults
+KEYCHAIN_SERVICE_NAME = com.vaultoffload.keychain
+DEFAULT_ENCRYPTION_MODE = vault_e2ee
+UPLOAD_CHUNK_SIZE_BYTES = 8388608

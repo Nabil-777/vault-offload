@@ -1,0 +1,64 @@
+# VaultOffload Default Policy Configuration
+# Shared contract between the iOS SwiftUI Client and the Backend Orchestrator.
+# Validated against config/offload-policy.schema.json at startup and in CI.
+
+version: "1.0"
+
+# Hybrid Security Model:
+# - vault_e2ee: Client-side AES-256-GCM before upload. Backend & Google Drive only see ciphertext.
+# - direct_readable: TLS 1.3 + OAuth2. Files stay natively viewable inside Google Drive.
+encryption:
+  default_mode: "vault_e2ee"
+  allow_per_folder_override: true
+  vault_e2ee:
+    cipher: "AES-256-GCM"
+    kdf: "HKDF-SHA256"
+    key_bits: 256
+    nonce_bits: 96
+    # 8 MiB chunk size (32 * 256 KiB) — aligned with Google Drive resumable upload requirements
+    chunk_size_bytes: 8388608
+    encrypt_filenames: true
+    encrypt_thumbnails: true
+    require_biometric_unlock: true
+
+# Non-negotiable data loss prevention (DLP) gate before freeing iPhone space.
+safety_gate:
+  require_sha256_verification: true
+  require_cloud_metadata_commit: true
+  require_orchestrator_ack: true
+  # iOS PhotoKit always requires explicit user confirmation sheet for deletion,
+  # and moves items to iOS "Recently Deleted" (30-day safety net).
+  delete_strategy: "confirm_each_batch"
+  auto_delete_after_offload: false
+
+# Network & Background Transfer Settings
+transfer:
+  # Must be a multiple of 262144 (256 KiB) for Google Drive resumable uploads
+  chunk_size_bytes: 8388608
+  wifi_only_default: true
+  cellular_max_file_mb: 25
+  charging_only_background: true
+  max_concurrent_uploads_wifi: 4
+  max_concurrent_uploads_cellular: 1
+  retry_max_attempts: 5
+  retry_base_delay_seconds: 2
+  resumable_session_ttl_hours: 168
+
+# iPhone Storage Offload Heuristics
+storage_rules:
+  low_space_warning_percent: 15
+  suggest_offload_min_file_mb: 25
+  suggest_offload_older_than_days: 30
+  # Keep a lightweight local preview so the user can browse offloaded photos/videos offline
+  # and tap "Restore to iPhone" whenever needed.
+  keep_local_proxy_thumbnail: true
+  proxy_thumbnail_max_px: 384
+  proxy_thumbnail_format: "heic"
+
+# Restore-from-Cloud Settings
+restore:
+  verify_sha256_on_download: true
+  restore_to_original_album: true
+  # Decrypt chunk-by-chunk directly to temp storage so 4K videos never exhaust iPhone RAM
+  stream_decrypt_to_disk: true
+  temp_cache_max_mb: 512

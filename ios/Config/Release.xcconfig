@@ -1,0 +1,7 @@
+// Production Release Environment Configuration (Standalone On-Device iPhone App)
+#include "Base.xcconfig"
+
+APP_ENV = production
+PRODUCT_BUNDLE_IDENTIFIER = com.vaultoffload.app
+APP_DISPLAY_NAME = VaultOffload
+ENABLE_VERBOSE_LOGS = NO

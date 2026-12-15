@@ -1,0 +1,19 @@
+# Secrets & Signing Material
+*.pem
+*.key
+*.p12
+*.mobileprovision
+Secrets.xcconfig
+GoogleService-Info.plist
+client_secret_*.json
+
+# iOS / Xcode / Build Artifacts
+.DS_Store
+xcuserdata/
+DerivedData/
+*.xcodeproj/
+*.xcworkspace/
+build/
+dist/
+*.ipa
+.build/

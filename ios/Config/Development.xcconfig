@@ -1,0 +1,7 @@
+// Development Environment Configuration (Standalone On-Device iPhone App)
+#include "Base.xcconfig"
+
+APP_ENV = development
+PRODUCT_BUNDLE_IDENTIFIER = com.vaultoffload.app.dev
+APP_DISPLAY_NAME = VaultOffload Dev
+ENABLE_VERBOSE_LOGS = YES

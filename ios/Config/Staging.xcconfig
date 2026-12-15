@@ -1,0 +1,7 @@
+// Staging Environment Configuration (Standalone On-Device iPhone App)
+#include "Base.xcconfig"
+
+APP_ENV = staging
+PRODUCT_BUNDLE_IDENTIFIER = com.vaultoffload.app.staging
+APP_DISPLAY_NAME = VaultOffload Staging
+ENABLE_VERBOSE_LOGS = YES

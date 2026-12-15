@@ -1,0 +1,63 @@
+name: Build Standalone iPhone App (.ipa) — Free macOS Runner
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "ios/**"
+      - "config/**"
+
+jobs:
+  build-unsigned-ipa:
+    name: Build Native SwiftUI iPhone .ipa ($0)
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Inject iOS Google Client ID Secret (Optional)
+        working-directory: ios
+        env:
+          GOOGLE_IOS_CLIENT_ID: ${{ secrets.GOOGLE_IOS_CLIENT_ID }}
+          GOOGLE_REVERSED_CLIENT_ID: ${{ secrets.GOOGLE_REVERSED_CLIENT_ID }}
+        run: |
+          cat > Config/Secrets.xcconfig <<EOF
+          GOOGLE_IOS_CLIENT_ID = ${GOOGLE_IOS_CLIENT_ID:-YOUR_IOS_CLIENT_ID.apps.googleusercontent.com}
+          GOOGLE_REVERSED_CLIENT_ID = ${GOOGLE_REVERSED_CLIENT_ID:-YOUR_IOS_CLIENT_ID}
+          EOF
+
+      - name: Generate Xcode Project
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Build Unsigned Release iPhone App
+        working-directory: ios
+        run: |
+          xcodebuild \
+            -project VaultOffload.xcodeproj \
+            -scheme VaultOffload \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package Unsigned .ipa (Ready for SideStore / AltStore / Sideloadly)
+        working-directory: ios
+        run: |
+          mkdir -p dist/Payload
+          cp -R build/Build/Products/Release-iphoneos/VaultOffload.app dist/Payload/
+          cd dist
+          zip -r -y VaultOffload-iPhone.ipa Payload
+
+      - name: Upload VaultOffload-iPhone.ipa Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VaultOffload-iPhone-IPA
+          path: ios/dist/VaultOffload-iPhone.ipa
+          retention-days: 30

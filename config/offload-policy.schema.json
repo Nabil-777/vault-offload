@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vaultoffload.local/schemas/offload-policy.schema.json",
+  "title": "VaultOffload Policy Configuration",
+  "description": "Shared contract governing iPhone storage offload, hybrid encryption, verification gates, and restore behavior.",
+  "type": "object",
+  "required": [
+    "version",
+    "encryption",
+    "safety_gate",
+    "transfer",
+    "storage_rules",
+    "restore"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "encryption": {
+      "type": "object",
+      "required": ["default_mode", "allow_per_folder_override", "vault_e2ee"],
+      "additionalProperties": false,
+      "properties": {
+        "default_mode": {
+          "type": "string",
+          "enum": ["vault_e2ee", "direct_readable"]
+        },
+        "allow_per_folder_override": {
+          "type": "boolean"
+        },
+        "vault_e2ee": {
+          "type": "object",
+          "required": [
+            "cipher",
+            "kdf",
+            "key_bits",
+            "nonce_bits",
+            "chunk_size_bytes",
+            "encrypt_filenames",
+            "encrypt_thumbnails",
+            "require_biometric_unlock"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "cipher": {
+              "type": "string",
+              "const": "AES-256-GCM"
+            },
+            "kdf": {
+              "type": "string",
+              "enum": ["HKDF-SHA256", "Argon2id"]
+            },
+            "key_bits": {
+              "type": "integer",
+              "const": 256
+            },
+            "nonce_bits": {
+              "type": "integer",
+              "const": 96
+            },
+            "chunk_size_bytes": {
+              "type": "integer",
+              "minimum": 262144,
+              "multipleOf": 262144
+            },
+            "encrypt_filenames": {
+              "type": "boolean"
+            },
+            "encrypt_thumbnails": {
+              "type": "boolean"
+            },
+            "require_biometric_unlock": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "safety_gate": {
+      "type": "object",
+      "description": "Non-negotiable invariants that MUST pass before deleting any original asset from iPhone.",
+      "required": [
+        "require_sha256_verification",
+        "require_cloud_metadata_commit",
+        "require_orchestrator_ack",
+        "delete_strategy",
+        "auto_delete_after_offload"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "require_sha256_verification": {
+          "type": "boolean",
+          "const": true
+        },
+        "require_cloud_metadata_commit": {
+          "type": "boolean",
+          "const": true
+        },
+        "require_orchestrator_ack": {
+          "type": "boolean",
+          "const": true
+        },
+        "delete_strategy": {
+          "type": "string",
+          "enum": ["confirm_each_batch", "ios_recently_deleted", "keep_local_until_manual_purge"]
+        },
+        "auto_delete_after_offload": {
+          "type": "boolean"
+        }
+      }
+    },
+    "transfer": {
+      "type": "object",
+      "required": [
+        "chunk_size_bytes",
+        "wifi_only_default",
+        "cellular_max_file_mb",
+        "charging_only_background",
+        "max_concurrent_uploads_wifi",
+        "max_concurrent_uploads_cellular",
+        "retry_max_attempts",
+        "retry_base_delay_seconds",
+        "resumable_session_ttl_hours"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "chunk_size_bytes": {
+          "type": "integer",
+          "minimum": 262144,
+          "multipleOf": 262144
+        },
+        "wifi_only_default": {
+          "type": "boolean"
+        },
+        "cellular_max_file_mb": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 500
+        },
+        "charging_only_background": {
+          "type": "boolean"
+        },
+        "max_concurrent_uploads_wifi": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "max_concurrent_uploads_cellular": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "retry_max_attempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "retry_base_delay_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "resumable_session_ttl_hours": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 168
+        }
+      }
+    },
+    "storage_rules": {
+      "type": "object",
+      "required": [
+        "low_space_warning_percent",
+        "suggest_offload_min_file_mb",
+        "suggest_offload_older_than_days",
+        "keep_local_proxy_thumbnail",
+        "proxy_thumbnail_max_px",
+        "proxy_thumbnail_format"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "low_space_warning_percent": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 40
+        },
+        "suggest_offload_min_file_mb": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "suggest_offload_older_than_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "keep_local_proxy_thumbnail": {
+          "type": "boolean"
+        },
+        "proxy_thumbnail_max_px": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 1024
+        },
+        "proxy_thumbnail_format": {
+          "type": "string",
+          "enum": ["heic", "jpeg"]
+        }
+      }
+    },
+    "restore": {
+      "type": "object",
+      "required": [
+        "verify_sha256_on_download",
+        "restore_to_original_album",
+        "stream_decrypt_to_disk",
+        "temp_cache_max_mb"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "verify_sha256_on_download": {
+          "type": "boolean",
+          "const": true
+        },
+        "restore_to_original_album": {
+          "type": "boolean"
+        },
+        "stream_decrypt_to_disk": {
+          "type": "boolean"
+        },
+        "temp_cache_max_mb": {
+          "type": "integer",
+          "minimum": 64,
+          "maximum": 4096
+        }
+      }
+    }
+  }
+}
